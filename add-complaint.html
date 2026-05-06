@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File a Complaint | ResolveIt</title>
+  <meta name="description" content="File a new complaint easily.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav>
+    <a href="index.html" class="logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      </svg>
+      ResolveIt
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="add-complaint.html" class="active btn-primary">File Complaint</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="form-container">
+      <h1>File a Complaint</h1>
+      <p class="subtitle">Please provide the details below. We'll look into it ASAP.</p>
+
+      <form id="complaintForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" class="form-control" placeholder="John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label for="city">City</label>
+          <input type="text" id="city" class="form-control" placeholder="New York" required>
+        </div>
+
+        <div class="form-group">
+          <label for="mobile">Mobile Number</label>
+          <input type="tel" id="mobile" class="form-control" placeholder="+1 234 567 8900" required>
+        </div>
+
+        <div class="form-group">
+          <label for="complaint">Complaint Description</label>
+          <textarea id="complaint" class="form-control" placeholder="Describe your issue here..." required></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn">
+          <span id="submitBtnText">Submit Complaint</span>
+          <span id="submitLoading" style="display: none;">Generating AI Question...</span>
+        </button>
+      </form>
+
+      <form id="aiQuestionForm" style="display: none; margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+        <h3 style="margin-bottom: 1rem; color: var(--primary);">Follow-up Question</h3>
+        <p id="aiQuestionText" style="margin-bottom: 1rem; font-weight: 500;"></p>
+        <div class="form-group">
+          <label for="aiAnswer">Your Answer</label>
+          <textarea id="aiAnswer" class="form-control" placeholder="Enter your answer here..." required></textarea>
+        </div>
+        <button type="submit">Final Submit</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 ResolveIt Platform. All rights reserved.</p>
+  </footer>
+
+  <div id="toast">Complaint submitted successfully!</div>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('complaintForm').addEventListener('submit', submitComplaint);
+    document.getElementById('aiQuestionForm').addEventListener('submit', finalSubmitComplaint);
+  </script>
+</body>
+
+</html>
